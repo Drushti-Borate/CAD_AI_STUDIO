@@ -1,12 +1,68 @@
+<div align="center">
+
 # CAD AI Studio
 
-An AI-powered 3D CAD model generator that converts natural language prompts into parametric 3D CAD models using **Google Gemini** and **FreeCAD**.
+**An AI-powered 3D CAD model generator that converts natural language prompts into parametric 3D CAD models using Google Gemini and FreeCAD.**
+
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![FreeCAD](https://img.shields.io/badge/FreeCAD-Headless%20CAD-CB3837?style=for-the-badge)
+
+</div>
 
 ---
 
 ## What is CAD AI Studio?
 
-**CAD AI Studio** lets you describe a 3D mechanical part or object in plain English (for example, *"Create a 50mm cube with a 20mm cylindrical hole in the center"*) and automatically generates a real, editable 3D CAD model. Instead of manually writing FreeCAD Python scripts or modeling from scratch, the AI writes, executes, and refines the CAD script for you, then gives you downloadable industry-standard CAD files.
+**CAD AI Studio** lets you describe a 3D mechanical part or object in plain English (for example, *"Create a 50mm cube with a 20mm cylindrical hole in the center"*) and automatically generates a real, editable 3D CAD model.
+
+Instead of manually writing FreeCAD Python scripts or modeling from scratch, the AI writes, executes, validates, and refines the CAD script for you—then gives you an interactive 3D preview, validation report, and downloadable industry-standard CAD files.
+
+---
+
+## Key Features
+
+- **Natural Language to 3D CAD**: Describe parts in plain English and generate parametric FreeCAD Python scripts via Google Gemini (`google-genai`).
+- **Headless CAD Execution**: Builds real 3D geometry using `FreeCADcmd`.
+- **Self-Healing Error Refinement**: If FreeCAD encounters a syntax or geometry error, `error_refiner.py` automatically feeds the trace back to Gemini to fix and re-run the script.
+- **Interactive 3D Preview & Validation**: Inspect the generated model directly in the browser along with execution logs and a detailed validation summary.
+- **Multi-Format Export**: Download models in `.FCStd` (FreeCAD native), `.STL` (3D printing/mesh), and `.BREP` (OpenCASCADE boundary representation).
+
+---
+
+## Screenshots & Walkthrough
+
+### 1. Dashboard
+The main workspace where you enter natural language prompts to describe the 3D part you want to generate and manage your CAD generation workflow.
+
+![Dashboard](images/5.1%20Dashboard.png)
+
+### 2. Generated Model 3D Preview
+Once the script executes successfully, the generated 3D model is rendered in an interactive preview so you can inspect the geometry right in the browser.
+
+![Generated Model 3D Preview](images/5.2%20Generated%20model%203d%20preview.png)
+
+### 3. Validation Report, Download Buttons & Logs
+Access the model's validation status, view execution logs for transparency, and download the exported CAD files (`.FCStd`, `.STL`, `.BREP`).
+
+![Validation Report, Model Download Button and Logs](images/5.3%20Validation%20report,%20model%20downaload%20button%20and%20logs.png)
+
+### 4. Generated Validation Report
+Detailed validation output verifying the generated CAD geometry and build checks.
+
+![Generated Validation Report](images/5.4%20generated%20validation%20report.png)
+
+### 5. Generated Cube 3D Model in FreeCAD
+The exported `.FCStd` file opened directly in FreeCAD, showing a real, editable parametric 3D model.
+
+![Generated Cube 3D Model in FreeCAD](images/5.5%20generated%20CUBE%203D%20model%20in%20free%20cad.PNG)
+
+### 6. Validation Summary Page
+A clean summary view of the validation results for quick verification of model quality and generation status.
+
+![Validation Summary Page](images/5.6%20Validation%20Summary%20page.png)
 
 ---
 
@@ -16,14 +72,16 @@ An AI-powered 3D CAD model generator that converts natural language prompts into
 2. **AI Script Generation (Backend + Gemini)**: The FastAPI backend combines your prompt with specialized CAD prompt templates and sends it to the Google Gemini API (`google-genai`) to generate a FreeCAD Python script.
 3. **Headless CAD Execution (FreeCAD)**: The backend runs the generated script using `FreeCADcmd` (FreeCAD's headless CLI) to build the 3D geometry.
 4. **Automatic Error Refinement**: If FreeCAD encounters a syntax or geometry error during execution, `error_refiner.py` sends the error trace back to Gemini to automatically fix and re-run the script.
-5. **Export & Download**: Once built successfully, the model is exported into `.FCStd` (FreeCAD native), `.STL` (3D printing/mesh), and `.BREP` (OpenCASCADE boundary representation) formats for download.
+5. **Export & Download**: Once built successfully, the model is exported into `.FCStd`, `.STL`, and `.BREP` formats for download.
 
 ---
 
 ## Tech Stack
 
-- **Backend**: Python, FastAPI, Uvicorn, Pydantic, Google Gemini API (`google-genai`), FreeCAD (`FreeCADcmd`)
-- **Frontend**: React 19, Vite
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python, FastAPI, Uvicorn, Pydantic, Google Gemini API (`google-genai`), FreeCAD (`FreeCADcmd`) |
+| **Frontend** | React 19, Vite |
 
 ---
 
@@ -43,6 +101,7 @@ cad-ai-studio/
 │   ├── src/                   # React components and UI logic
 │   ├── package.json           # Node.js dependencies and scripts
 │   └── vite.config.js         # Vite configuration
+├── images/                    # Project screenshots for documentation
 ├── .env.example               # Environment variable template
 ├── .gitignore                 # Git ignore rules
 └── README.md                  # Project documentation
@@ -124,7 +183,7 @@ The frontend will be available at the local URL shown in your terminal (typicall
 2. Open the frontend URL in your browser.
 3. Type a natural language prompt describing the 3D part you want to create (e.g., *"Create a mounting bracket with 4 corner holes"*).
 4. Submit the prompt and wait for Gemini + FreeCAD to generate and validate the 3D model.
-5. Download the generated `.FCStd`, `.STL`, or `.BREP` files.
+5. Inspect the 3D preview and validation report, then download the generated `.FCStd`, `.STL`, or `.BREP` files.
 
 ---
 
